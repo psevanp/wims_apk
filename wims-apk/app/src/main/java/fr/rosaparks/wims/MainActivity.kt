@@ -74,10 +74,12 @@ class MainActivity : AppCompatActivity() {
     private var webView: WebView? = null
     private var compteActif: Compte? = null
     private var dernierEssai = 0L
+    private var voix: Voix? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         prefs = ouvrirPrefs()
+        voix = Voix(this, "https://$HOST")
         migrerAncienCompte()
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -98,6 +100,7 @@ class MainActivity : AppCompatActivity() {
     override fun onPause() {
         super.onPause()
         webView?.onPause()
+        voix?.stop()
         CookieManager.getInstance().flush()
     }
 
@@ -107,6 +110,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        voix?.fermer()
         webView?.destroy()
         webView = null
         super.onDestroy()
@@ -194,6 +198,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun quitterWeb() {
+        voix?.stop()
         webView?.clearCache(true)
         webView?.destroy()
         webView = null
@@ -449,6 +454,8 @@ class MainActivity : AppCompatActivity() {
         CookieManager.getInstance().setAcceptCookie(true)
         CookieManager.getInstance().setAcceptThirdPartyCookies(wv, true)
 
+        voix?.brancher(wv)
+
         wv.webChromeClient = WebChromeClient()
         wv.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
@@ -461,6 +468,10 @@ class MainActivity : AppCompatActivity() {
                     // lien non ouvrable : on l'ignore
                 }
                 return true
+            }
+
+            override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
+                voix?.stop()
             }
 
             override fun onPageFinished(view: WebView, url: String?) {

@@ -11,8 +11,8 @@ android {
         applicationId = "fr.rosaparks.wims"
         minSdk = 24
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
     }
 
     // Clé de signature fixe : sans elle, chaque compilation GitHub produit une signature
@@ -46,4 +46,5 @@ dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.security:security-crypto:1.0.0")
+    implementation("androidx.webkit:webkit:1.11.0")
 }

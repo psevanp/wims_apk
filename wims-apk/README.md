@@ -7,6 +7,11 @@ Application Android (WebView) qui ouvre la classe WIMS de l'élève et se connec
 - Identifiant et mot de passe sont stockés chiffrés (EncryptedSharedPreferences, clé dans le Keystore Android) et ne sont envoyés qu'à `wims.univ-amu.fr`.
 - Plusieurs comptes : chaque compte enregistré apparaît en un clic sur l'écran « Qui se connecte ? » (affiché au lancement
   dès qu'il y a au moins deux comptes). « ➕ Ajouter un compte » en crée un autre ; appui long sur un compte pour le supprimer.
+- Classes (v1.3) : chaque compte peut avoir une classe ; l'écran de choix affiche une section repliable colorée par classe,
+  comptes triés par ordre alphabétique. ⚙ Options : « Identification par défaut » (mot de passe commun chiffré), « Importer une liste
+  de comptes (CSV) » (colonnes `identifiant,classe`, comptes rattachés à M. POLTEAU et utilisant le mot de passe par défaut),
+  « Organiser par classe » (sélection multiple). Si WIMS refuse le mot de passe, le bouton du compte passe en rouge 🔒 et mène à
+  l'écran de saisie du mot de passe.
 - Bouton ⚙ en bas à gauche : revenir à l'accueil ou changer de compte.
 
 ## Obtenir l'APK (GitHub)
